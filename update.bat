@@ -31,6 +31,9 @@ if not exist ".git" (
   git fetch origin main
   git reset origin/main
 )
+echo [check] ERP files for last month (missing files are only a warning)
+%PY% -W ignore scripts\erp_files.py
+echo.
 echo [1/3] Converting xls to docs\data.json + excel report  (python: %PY%)
 %PY% -W ignore scripts\build_data.py
 if errorlevel 1 (
